@@ -1526,7 +1526,7 @@ class Bear:
                     "sniff": 2 * ok("sniff", 20)}
                    if self.thinking_on else
                    {"scratch_face": 0.8 * ok("scratch_face", 180), "sniff": 2 * ok("sniff", 30),
-                    "stretch": 1 * ok("stretch", 200), "sway": 1 * ok("sway", 25)})
+                    "stretch": 0.3 * ok("stretch", 600), "sway": 1 * ok("sway", 25)})
         pick = [(k, w) for k, w in weights.items() if w > 0]
         if pick:
             r = random.uniform(0, sum(w for _, w in pick))

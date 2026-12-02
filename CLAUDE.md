@@ -49,3 +49,4 @@ State: `orthros.json` holds settings and the serve key. `.orthros-state.json` ho
 - `README.md`: what it does and how to use it.
 - `agent\README.md`: the agent itself.
 - `docs\WORK-STOPPAGE.md`: why work stops, and what was done about it.
+- `docs\WINDOW.md`: the window's extras -- the bear, the divider, where A and B's cards go. Keep bear detail there, not in the README.

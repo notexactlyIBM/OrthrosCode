@@ -17,7 +17,7 @@ Orthros is the two-headed dog of Greek myth. Here the two heads are agents
   new folder or on a copy of one of yours.
 - **Serve the network** -- Orthros serves the other machines on your
   network: a free model behind the standard OpenAI API, and tools A and B
-  build on request, over MCP. I use mine to answer calls from pamvectorlogic.com
+  build on request, over MCP. I use mine to answer calls from pamvectorlogic.com.
 
 Every step is a git commit you can read.
 
@@ -97,9 +97,10 @@ same dashboard is a web page at http://127.0.0.1:8770. It has two tabs.
 button then reads **Stop after this turn** (or **Stop serving**), with *stop
 after this round* and *force stop* beside it while a turn runs. Picking
 another mode mid-turn takes effect when that turn ends. Below: what is
-happening now, A and B -- each turn's time as a ring, where its rounds went in
-the last day, whether its version is proven -- the card's load and memory, and
-the chat box:
+happening now; A and B -- each turn's time as a ring, where its rounds went in
+the last day, whether its version is proven (in the window, here only in
+Evolve, and on Diagnostics otherwise); the card's load and memory; and the
+chat box:
 
 - **Ask** anything -- how it is going, why B was rolled back, what the network
   has been asking. The model answers from Orthros's own records (status, field
@@ -110,25 +111,8 @@ the chat box:
   about anything, thinks before it answers, and may look one thing up on the
   web. Suggest direction is hidden there.
 
-In the window, Orthros the bear lives in the left third of the chat card. It
-walks out from behind the chat box when you come to talk, watches you type,
-ponders while Orthros thinks, acts out the mood of each answer, and walks back
-behind the box after ten quiet minutes. While it is out it also acts out what
-Orthros does: a wave as a turn or serving starts, proud when work is kept, a
-sniff at a handover, sad or surprised at a failure -- at most once a minute, and
-never while you are typing. About once a day a salmon swims along
-the GPU graph and it climbs up to catch and eat it; while you chat, only when
-you ask. Ask it in wild chat and it dances for ten seconds (twerk, the gritty, the
-default dance, the scuba, the twist, the sprinkler, the coffee grinder, the
-thriller) or does a backflip; with `dance_music` set, each dance starts on
-the first beat of a random song from that folder. Its lines glow more the busier the card is.
-Double-click the GPU picture for it full screen, on the monitor the window is
-on. The divider between the
-window's two halves can be dragged, and stays where you leave it, as a share of
-the width, through new window sizes and restarts; neither half can be dragged
-or squeezed below a usable width. A and B's cards are on the window's
-Operate tab, one above the other, while Evolve is picked, and on its
-Diagnostics tab, side by side, in the other modes.
+The window has a few things the page does not; see
+[docs/WINDOW.md](docs/WINDOW.md).
 
 For **Work on a task**, describe what to build; the agents break it into small
 checkable jobs. It gets a new folder under `tasks\`, or pick an existing one
@@ -174,6 +158,8 @@ commit and push, then pull and `--fresh`.
 **What to read.** `FIELD_REPORT.md` in each agent folder: how it did, turn by
 turn, with its scores. `LESSONS.md`: mistakes it keeps making. `git log` in any
 folder: every change. `orthros.log`: what the referee did.
+[docs/WORK-STOPPAGE.md](docs/WORK-STOPPAGE.md): why work stops, and what was
+done about it.
 
 ## Serve the network
 
@@ -246,7 +232,7 @@ one run of a tool may take).
 | `lift_model` | "" | the model a task switches to while **AGARIC LIFT** (the task pane's switch) is on |
 | `evolve_lift_model`, `agaric_lift_evolve` | "", false | the same for evolving turns: the model, and whether the switch is on |
 | `model_contexts` | {} | context for a model other than the agents', which the tuner does not fit (else 32,768) |
-| `dance_music` | "" | a folder of mp3s; when the bear dances, a random one plays from its start |
+| `dance_music` | "" | a folder of mp3s for the window's dances (see [docs/WINDOW.md](docs/WINDOW.md)) |
 
 `ORTHROS.bat --doctor` warns about any setting in `orthros.json` that nothing
 reads any more, and about held-out exercises `eval_count` never reaches. If
@@ -313,8 +299,8 @@ without room, and stops one early rather than be killed.
 
 ## What it could do with unlimited resources
 
-This is speculation. OrthrosCode is two agents on one card, scored on twelve
-small exercises. The same loop, scaled:
+This is speculation. OrthrosCode is two agents on one card, scored on a
+handful of small exercises (eight of twelve, by default). The same loop, scaled:
 
 - **Many heads, not two.** The Darwin Gödel Machine kept an archive of
   hundreds of agent versions and bred new ones from the best and the least
